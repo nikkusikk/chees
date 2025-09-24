@@ -1,0 +1,379 @@
+/* Основные стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: #ecf0f1;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Шапка */
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: rgba(52, 73, 94, 0.8);
+    border-radius: 15px;
+    border: 2px solid #3498db;
+}
+
+.header h1 {
+    font-size: 3em;
+    color: #3498db;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.header p {
+    font-size: 1.2em;
+    color: #bdc3c7;
+}
+
+/* Секция выбора сложности */
+.difficulty-section {
+    background: rgba(44, 62, 80, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 1px solid #2980b9;
+}
+
+.difficulty-section h2 {
+    text-align: center;
+    color: #3498db;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.difficulty-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.difficulty-btn {
+    background: linear-gradient(145deg, #34495e, #2c3e50);
+    border: 2px solid;
+    border-radius: 10px;
+    padding: 25px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.difficulty-btn:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+}
+
+.difficulty-btn.easy {
+    border-color: #27ae60;
+}
+
+.difficulty-btn.medium {
+    border-color: #f39c12;
+}
+
+.difficulty-btn.hard {
+    border-color: #e74c3c;
+}
+
+.difficulty-btn.easy:hover {
+    background: linear-gradient(145deg, #27ae60, #2ecc71);
+}
+
+.difficulty-btn.medium:hover {
+    background: linear-gradient(145deg, #f39c12, #f1c40f);
+}
+
+.difficulty-btn.hard:hover {
+    background: linear-gradient(145deg, #e74c3c, #c0392b);
+}
+
+.level {
+    display: block;
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.description {
+    display: block;
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+/* Игровая секция */
+.game-section {
+    background: rgba(44, 62, 80, 0.95);
+    padding: 30px;
+    border-radius: 15px;
+    margin-bottom: 30px;
+    border: 2px solid #8e44ad;
+}
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.game-header h2 {
+    color: #9b59b6;
+    font-size: 2em;
+}
+
+.game-info {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.level-indicator {
+    background: rgba(155, 89, 182, 0.3);
+    padding: 8px 15px;
+    border-radius: 20px;
+    border: 1px solid #9b59b6;
+}
+
+.back-btn, .restart-btn {
+    background: linear-gradient(145deg, #3498db, #2980b9);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover, .restart-btn:hover {
+    background: linear-gradient(145deg, #2980b9, #3498db);
+    transform: translateY(-2px);
+}
+
+/* Игровое поле */
+.game-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(8, 60px);
+    grid-template-rows: repeat(8, 60px);
+    border: 4px solid #2c3e50;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.cell.light {
+    background-color: #bdc3c7;
+}
+
+.cell.dark {
+    background-color: #34495e;
+}
+
+.cell.selected {
+    background-color: #3498db !important;
+}
+
+.cell.possible-move {
+    background-color: #27ae60 !important;
+}
+
+.checker {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: 3px solid;
+    transition: all 0.3s ease;
+}
+
+.checker.human {
+    background: linear-gradient(145deg, #ecf0f1, #bdc3c7);
+    border-color: #7f8c8d;
+}
+
+.checker.computer {
+    background: linear-gradient(145deg, #e74c3c, #c0392b);
+    border-color: #922b21;
+}
+
+.checker.king::after {
+    content: "♔";
+    font-size: 20px;
+    color: gold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+/* Элементы управления */
+.game-controls {
+    text-align: center;
+}
+
+.player-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+    background: rgba(52, 73, 94, 0.6);
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid #3498db;
+}
+
+.player {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vs {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #9b59b6;
+}
+
+.player-name {
+    font-weight: bold;
+}
+
+.human .player-name {
+    color: #3498db;
+}
+
+.computer .player-name {
+    color: #e74c3c;
+}
+
+.status {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin-top: 15px;
+    padding: 10px;
+    border-radius: 5px;
+    background: rgba(155, 89, 182, 0.3);
+    border: 1px solid #9b59b6;
+}
+
+/* Правила игры */
+.rules-section {
+    background: rgba(44, 62, 80, 0.9);
+    padding: 40px;
+    border-radius: 15px;
+    border: 1px solid #3498db;
+}
+
+.rules-section h2 {
+    text-align: center;
+    color: #3498db;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.rules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.rule {
+    background: rgba(52, 73, 94, 0.6);
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #9b59b6;
+}
+
+.rule h3 {
+    color: #9b59b6;
+    margin-bottom: 15px;
+}
+
+.rule ul {
+    list-style-type: none;
+}
+
+.rule li {
+    margin-bottom: 8px;
+    padding-left: 20px;
+    position: relative;
+}
+
+.rule li::before {
+    content: "•";
+    color: #3498db;
+    position: absolute;
+    left: 0;
+}
+
+/* Утилиты */
+.hidden {
+    display: none !important;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+    
+    .header h1 {
+        font-size: 2em;
+    }
+    
+    .difficulty-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .board {
+        grid-template-columns: repeat(8, 40px);
+        grid-template-rows: repeat(8, 40px);
+    }
+    
+    .checker {
+        width: 30px;
+        height: 30px;
+    }
+    
+    .game-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .player-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
