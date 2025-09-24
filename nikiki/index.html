@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Шашки - Классическая настольная игра</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Шапка сайта -->
+        <header class="header">
+            <h1>🎯 Шашки</h1>
+            <p>Классическая настольная игра для всех возрастов</p>
+        </header>
+
+        <!-- Главный экран с выбором сложности -->
+        <section class="difficulty-section">
+            <h2>Выбери уровень сложности</h2>
+            <div class="difficulty-buttons">
+                <button class="difficulty-btn easy" data-level="easy">
+                    <span class="level">Новичок</span>
+                    <span class="description">Идеально для начала</span>
+                </button>
+                <button class="difficulty-btn medium" data-level="medium">
+                    <span class="level">Любитель</span>
+                    <span class="description">Сбалансированная игра</span>
+                </button>
+                <button class="difficulty-btn hard" data-level="hard">
+                    <span class="level">Эксперт</span>
+                    <span class="description">Серьезный вызов</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Игровое поле -->
+        <section class="game-section hidden">
+            <div class="game-header">
+                <h2>Играем в шашки!</h2>
+                <div class="game-info">
+                    <span class="level-indicator">Уровень: <span id="current-level">Новичок</span></span>
+                    <button class="back-btn">← Назад к выбору</button>
+                </div>
+            </div>
+            
+            <div class="game-container">
+                <!-- Доска будет создаваться через JavaScript -->
+                <div id="game-board" class="board"></div>
+                
+                <div class="game-controls">
+                    <div class="player-info">
+                        <div class="player human">
+                            <span class="player-name">Ты</span>
+                            <div class="checker human-checker"></div>
+                        </div>
+                        <div class="vs">VS</div>
+                        <div class="player computer">
+                            <div class="checker computer-checker"></div>
+                            <span class="player-name">Компьютер</span>
+                        </div>
+                    </div>
+                    
+                    <button class="restart-btn">Новая игра</button>
+                    <div class="status" id="game-status">Твой ход!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Правила игры -->
+        <section class="rules-section">
+            <h2>📋 Правила игры</h2>
+            <div class="rules">
+                <div class="rule">
+                    <h3>Основные правила</h3>
+                    <ul>
+                        <li>Ходят по очереди, начиная с белых</li>
+                        <li>Шашки ходят только по диагонали вперед</li>
+                        <li>Если есть возможность бить -必须 бить</li>
+                        <li>Дойдя до конца доски, шашка становится дамкой</li>
+                    </ul>
+                </div>
+                <div class="rule">
+                    <h3>Дамки</h3>
+                    <ul>
+                        <li>Дамка может ходить на любое расстояние</li>
+                        <li>Ходит по диагонали в любом направлении</li>
+                        <li>Может бить шашки на большом расстоянии</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
